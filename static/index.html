@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic cache comparison</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><main>
+<header><p class="brand">Semantic cache comparison</p><h1>One answer, two request paths.</h1>
+<p>Compare a fresh answer with a cache lookup. Ask once, then try a paraphrase to see whether the earlier answer can be reused.</p></header>
+<form id="compare-form">
+<label for="prompt">Support question</label>
+<textarea id="prompt" name="prompt" rows="3" maxlength="1024" required>Can I get a refund for my monthly subscription?</textarea>
+<div class="controls"><div><label for="threshold">Minimum similarity</label><input id="threshold" type="number" min="0" max="1" step="0.01" value="0.90" required></div>
+<div><label for="ttl">New entry lifetime (seconds)</label><input id="ttl" type="number" min="0.001" max="31556952" step="0.001" value="60" required></div>
+<button type="submit">Compare paths</button></div></form>
+<p class="try">Then try: <button id="paraphrase" type="button">Is the monthly plan refundable?</button></p>
+<p id="status" role="status" aria-live="polite">Loading configuration…</p>
+<section class="results" aria-label="Comparison results">
+<article><h2>Direct generation</h2><p class="path">Question → model → answer</p><div id="direct" class="result"><p>Run a comparison to measure this path.</p></div></article>
+<article><h2>Cache before generation</h2><p class="path">Question → search → cached answer or model</p><div id="cached" class="result"><p>The first request warms this path's cache.</p></div></article>
+</section>
+<aside><h2>Reading the comparison</h2><p id="mode-note"></p><p>The paths run separately. A cache miss makes its own model call and stores the result. A hit avoids generation. The cached path includes lookup and storage time; the direct path measures generation.</p>
+<p>Similar wording does not guarantee the same answer. Use a threshold suited to your data, scope entries to the right account, and expire responses when the underlying policy changes.</p></aside>
+<footer id="configuration"></footer>
+</main></body></html>
+
