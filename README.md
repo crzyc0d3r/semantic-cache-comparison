@@ -11,7 +11,7 @@ The default demonstration runs entirely offline. An optional adapter uses the re
 
 ## Run
 
-Python 3.11 or newer is the only dependency.
+The default comparison needs only Python 3.11 or newer. To observe a cache hit, run the two questions below in order.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -76,19 +76,7 @@ This calls `POST /api/chat` with streaming disabled. Input/output token counts c
 | `.env.example` | Placeholder configuration reference; no real credentials. |
 | `.gitignore` | Excludes secrets, bytecode, local environments and generated artifacts. |
 
-```mermaid
-flowchart LR
-    UI[Browser prompt and settings] --> API[Local comparison server]
-    API --> D[Direct generation]
-    API --> C[Scoped cache search]
-    C -->|hit| H[Reuse stored answer]
-    C -->|miss| G[Generate independently]
-    G --> S[Store answer with TTL]
-    D --> R[Measured responses and usage]
-    H --> R
-    S --> R
-    R --> UI
-```
+![Semantic cache comparison · Architecture and data flow](docs/architecture.svg)
 
 ## Verification
 
