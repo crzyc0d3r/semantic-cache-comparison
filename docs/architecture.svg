@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="716" height="845" viewBox="0 0 716 845" role="img" aria-labelledby="title description">
+  <title id="title">Semantic cache comparison · Architecture and data flow</title>
+  <desc id="description">Browser prompt and settings → Local comparison server. Local comparison server → Direct generation. Local comparison server → Scoped cache search. Scoped cache search → Reuse stored answer (hit). Scoped cache search → Generate independently (miss). Generate independently → Store answer with TTL. Direct generation → Measured responses and usage. Reuse stored answer → Measured responses and usage. Store answer with TTL → Measured responses and usage. Measured responses and usage → Browser prompt and settings.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-eye" class="glyph"><path d="M2 24Q24-8 46 24 24 56 2 24Z"/><circle cx="24" cy="24" r="8"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+  </defs>
+  <rect x="1" y="1" width="714" height="843" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M481.11,76.35 C463.2,88.52 443.22,102.12 424.9,114.58" class="edge-bg"/><path d="M481.11,76.35 C463.2,88.52 443.22,102.12 424.9,114.58" class="edge"/><polygon class="arrow" points="426.94,117.55 416.4,120.36 422.89,111.59"/></g>
+    <g class="gray"><path d="M293.79,191.4 C269.88,204.34 243.72,220.31 222,238 193.6,261.14 166.53,292.25 146.59,317.51" class="edge-bg"/><path d="M293.79,191.4 C269.88,204.34 243.72,220.31 222,238 193.6,261.14 166.53,292.25 146.59,317.51" class="edge"/><polygon class="arrow" points="149.53,319.62 140.37,325.55 143.83,315.2"/></g>
+    <g class="gray"><path d="M364,191.3 C364,201.44 364,212.78 364,223.66" class="edge-bg"/><path d="M364,191.3 C364,201.44 364,212.78 364,223.66" class="edge"/><polygon class="arrow" points="367.61,223.32 364,233.62 360.4,223.32"/></g>
+    <g class="gray"><path d="M345.22,306.32 C341.13,313.75 336.87,321.62 333,329 312.07,368.97 302.42,377.24 288,420 279.65,444.77 273.87,473.37 270.08,496.86" class="edge-bg"/><path d="M345.22,306.32 C341.13,313.75 336.87,321.62 333,329 312.07,368.97 302.42,377.24 288,420 279.65,444.77 273.87,473.37 270.08,496.86" class="edge"/><polygon class="arrow" points="273.67,497.21 268.56,506.85 266.54,496.12"/></g>
+    <g class="red"><path d="M378.86,306.43 C391.43,334.72 409.58,375.55 423.53,406.93" class="edge-bg"/><path d="M378.86,306.43 C391.43,334.72 409.58,375.55 423.53,406.93" class="edge"/><polygon class="arrow" points="426.73,405.27 427.62,416.14 420.14,408.2"/></g>
+    <g class="gray"><path d="M443.26,488.43 C442.64,516.34 441.75,556.45 441.05,587.66" class="edge-bg"/><path d="M443.26,488.43 C442.64,516.34 441.75,556.45 441.05,587.66" class="edge"/><polygon class="arrow" points="444.66,587.58 440.83,597.8 437.45,587.42"/></g>
+    <g class="gray"><path d="M109.95,397.21 C106.1,441.15 104.52,519.92 133,578.99 158.47,631.8 207.13,676.97 248.02,708.19" class="edge-bg"/><path d="M109.95,397.21 C106.1,441.15 104.52,519.92 133,578.99 158.47,631.8 207.13,676.97 248.02,708.19" class="edge"/><polygon class="arrow" points="250.07,705.21 256.17,714.26 245.76,710.99"/></g>
+    <g class="gray"><path d="M271.32,579.25 C276.94,604.28 285.06,639.39 293,669.99 295.82,680.83 299,692.4 302.11,703.38" class="edge-bg"/><path d="M271.32,579.25 C276.94,604.28 285.06,639.39 293,669.99 295.82,680.83 299,692.4 302.11,703.38" class="edge"/><polygon class="arrow" points="305.52,702.2 304.9,713.09 298.59,704.19"/></g>
+    <g class="gray"><path d="M405.08,670.2 C393.09,681.61 379.43,694.61 366.5,706.9" class="edge-bg"/><path d="M405.08,670.2 C393.09,681.61 379.43,694.61 366.5,706.9" class="edge"/><polygon class="arrow" points="369.14,709.37 359.19,713.86 364.17,704.15"/></g>
+    <g class="gray"><path d="M463.39,725.48 C544.06,705.43 628,675.35 628,636.99 628,156 628,156 628,156 628,129.61 613.36,105.65 595.75,86.39" class="edge-bg"/><path d="M463.39,725.48 C544.06,705.43 628,675.35 628,636.99 628,156 628,156 628,156 628,129.61 613.36,105.65 595.75,86.39" class="edge"/><polygon class="arrow" points="593.42,89.16 588.79,79.28 598.57,84.12"/></g>
+    <g class="violet"><rect class="node" x="408.5" y="0" width="255" height="76" rx="14"/><circle class="well" cx="439.5" cy="38" r="20"/><use xlink:href="#i-eye" transform="translate(426.3,24.8) scale(.55)"/><text x="557" y="32.5" class="main">Browser prompt and</text><text x="557" y="55.5" class="main">settings</text></g>
+    <g class="violet"><rect class="node" x="221" y="123" width="286" height="68" rx="14"/><circle class="well" cx="252" cy="157" r="20"/><use xlink:href="#i-scale" transform="translate(238.8,143.8) scale(.55)"/><text x="385" y="163" class="main">Local comparison server</text></g>
+    <g class="green"><rect class="node" x="0" y="329" width="228" height="68" rx="14"/><circle class="well" cx="31" cy="363" r="20"/><use xlink:href="#i-scale" transform="translate(17.8,349.8) scale(.55)"/><text x="135" y="369" class="main">Direct generation</text></g>
+    <g class="green"><rect class="node" x="236" y="238" width="256" height="68" rx="14"/><circle class="well" cx="267" cy="272" r="20"/><use xlink:href="#i-db" transform="translate(253.8,258.8) scale(.55)"/><text x="385" y="278" class="main">Scoped cache search</text></g>
+    <g class="green"><rect class="node" x="136.5" y="510.99" width="255" height="68" rx="14"/><circle class="well" cx="167.5" cy="544.99" r="20"/><use xlink:href="#i-check" transform="translate(154.3,531.79) scale(.55)"/><text x="285" y="550.99" class="main">Reuse stored answer</text></g>
+    <g class="green"><rect class="node" x="301" y="419.99" width="286" height="68" rx="14"/><circle class="well" cx="332" cy="453.99" r="20"/><use xlink:href="#i-pen" transform="translate(318.8,440.79) scale(.55)"/><text x="465" y="459.99" class="main">Generate independently</text></g>
+    <g class="green"><rect class="node" x="306.5" y="601.99" width="267" height="68" rx="14"/><circle class="well" cx="337.5" cy="635.99" r="20"/><use xlink:href="#i-db" transform="translate(324.3,622.79) scale(.55)"/><text x="461" y="641.99" class="main">Store answer with TTL</text></g>
+    <g class="green"><rect class="node" x="171" y="716.99" width="292" height="76" rx="14"/><circle class="well" cx="202" cy="754.99" r="20"/><use xlink:href="#i-bars" transform="translate(188.8,741.79) scale(.55)"/><text x="338" y="749.49" class="main">Measured responses and</text><text x="338" y="772.49" class="main">usage</text></g>
+    <g class="gray"><rect class="pill" x="337" y="348" width="43" height="30" rx="10"/><text x="358.5" y="368.6" class="badge">hit</text></g>
+    <g class="red"><rect class="pill" x="422.12" y="348" width="57" height="30" rx="10"/><text x="450.62" y="368.6" class="badge">miss</text></g>
+  </g>
+</svg>
